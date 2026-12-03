@@ -1,5 +1,5 @@
 // Инфогрань: офлайн-режим. Сначала сеть (чтобы обновления доходили сразу), без сети — сохранённая копия.
-const CACHE = 'infogran-v1';
+const CACHE = 'infogran-v2';
 const PAGES = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
