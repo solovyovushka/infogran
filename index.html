@@ -4,39 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Инфогрань · Корпоративный ИИ-портал и шлюз-фильтр</title>
-<meta name="description" content="Инфогрань — коробочная система (корпоративный ИИ-портал и шлюз-фильтр) в контуре компании: обратимое обезличивание ПДн и коммерческой тайны.">
+<meta name="description" content="Инфогрань - коробочная система (корпоративный ИИ-портал и шлюз-фильтр) в контуре компании: обратимое обезличивание персональных данных и коммерческой тайны.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root {
   color-scheme: light;
-  --bg: #EEEEE6;
+  --bg: #F6F7F9;
   --surface: #FFFFFF;
-  --sunk: #F3F4EE;
-  --ink: #1C304C;
-  --ink-body: #263B56;
-  --muted: #5A6E82;
-  --line: #D2D9D6;
-  --line-strong: #CFD7DC;
-  --brand: #2B5D9E;
-  --brand-hover: #244066;
-  --brand-soft: #E3F0FE;
-  --brand-tint: #EEF5FD;
-  --brand-border: #C2DCFB;
+  --sunk: #F2F2F4;
+  --ink: #111111;
+  --ink-body: #222222;
+  --muted: #5A606A;
+  --line: #DFE2E8;
+  --line-strong: #D4D8E0;
+  --brand: #B5070C;
+  --brand-bright: #C2080D;
+  --brand-deep: #860807;
+  --brand-grad: linear-gradient(135deg, #C2080D 0%, #860807 100%);
+  --brand-hover: #96060A;
+  --brand-soft: #FDECEC;
+  --brand-tint: #FEF5F5;
+  --brand-border: #F5A8AA;
   --brand-ink: #FFFFFF;
-  --lc: #244066;
-  --lc-soft: #E3F0FE;
-  --real: #B03A2E;
-  --real-soft: #F9E8E6;
-  --safe: #3E6B36;
-  --safe-mid: #4C6E42;
-  --safe-soft: #E8F0E2;
-  --safe-border: #C2D6B4;
+  --lc: #2D323C;
+  --lc-soft: #F2F2F4;
+  --real: #B5070C;
+  --real-soft: #FDECEC;
+  --safe: #147A48;
+  --safe-mid: #1B8A54;
+  --safe-soft: #ECF9F2;
+  --safe-border: #A7DFC2;
   --warn: #8C6214;
   --warn-soft: #F7F0DB;
-  --f-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --f-display: "Unbounded", "Segoe UI", Arial, sans-serif;
+  --f-body: "Golos Text", "Segoe UI", Arial, sans-serif;
   --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
 }
 
@@ -49,11 +52,12 @@ body {
   font-family: var(--f-body);
   font-size: 15.5px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 code {
   font-family: var(--f-mono);
   font-size: 0.9em;
-  background: rgba(28, 48, 76, 0.07);
+  background: rgba(17, 17, 17, 0.06);
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -62,13 +66,13 @@ code {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(238, 238, 230, 0.92);
-  backdrop-filter: blur(8px);
-  border-top: 3px solid var(--brand);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 4px solid var(--brand);
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 12px 20px;
   display: flex;
@@ -82,12 +86,20 @@ code {
   align-items: center;
   gap: 12px;
 }
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+}
 .logo-title {
   font-family: var(--f-display);
   font-weight: 700;
   font-size: 18px;
   line-height: 1.15;
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
 .logo-sub {
   font-size: 12.5px;
@@ -112,27 +124,29 @@ code {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  transition: color .15s, background .15s, box-shadow .15s;
 }
 .nav-tabs button[aria-selected="true"] {
   background: var(--surface);
   color: var(--brand);
-  box-shadow: 0 1px 3px rgba(28, 48, 76, 0.10);
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.08);
 }
 .badge-count {
   background: var(--brand);
   color: var(--brand-ink);
   font-size: 11px;
-  padding: 1px 6px;
+  font-weight: 700;
+  padding: 1px 7px;
   border-radius: 999px;
 }
 
 .wrap {
-  max-width: 1220px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 20px 20px 52px;
   display: grid;
-  gap: 24px;
+  gap: 22px;
 }
 
 h1 {
@@ -162,6 +176,7 @@ p { margin: 0; }
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
 }
 .hero-text { max-width: 72ch; }
 .eyebrow {
@@ -189,18 +204,19 @@ p { margin: 0; }
 .seg {
   display: inline-flex;
   flex-wrap: wrap;
-  background: var(--sunk);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px;
   gap: 4px;
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.04);
 }
 .seg button {
   border: 0;
   background: transparent;
   color: var(--muted);
-  font: 600 14px var(--f-body);
-  padding: 9px 16px;
+  font: 600 13.5px var(--f-body);
+  padding: 8px 16px;
   border-radius: 999px;
   cursor: pointer;
   transition: all .15s;
@@ -208,14 +224,14 @@ p { margin: 0; }
 .seg button[aria-pressed="true"] {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(28, 48, 76, 0.14);
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.14);
 }
 .seg #mode-ig[aria-pressed="true"] {
-  background: var(--brand);
+  background: var(--brand-grad);
   color: var(--brand-ink);
 }
 .seg #mode-asis[aria-pressed="true"] {
-  background: var(--ink);
+  background: var(--lc);
   color: var(--surface);
 }
 
@@ -228,7 +244,7 @@ p { margin: 0; }
 }
 .scenarios-label {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .05em;
   color: var(--muted);
@@ -239,12 +255,12 @@ p { margin: 0; }
   background: var(--surface);
   color: var(--ink);
   font: 500 13.5px var(--f-body);
-  padding: 6px 13px;
-  border-radius: 8px;
+  padding: 7px 13px;
+  border-radius: 9px;
   cursor: pointer;
-  transition: border-color .15s, background .15s;
+  transition: border-color .15s, background .15s, color .15s;
 }
-.sc-btn:hover { border-color: var(--brand); }
+.sc-btn:hover { border-color: var(--brand); color: var(--brand); }
 .sc-btn[aria-pressed="true"] {
   border-color: var(--brand);
   background: var(--brand-soft);
@@ -255,7 +271,7 @@ p { margin: 0; }
 /* Main simulator grid */
 .sim-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
 }
@@ -269,7 +285,7 @@ p { margin: 0; }
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: 0 2px 10px rgba(28, 48, 76, 0.05);
+  box-shadow: 0 3px 14px rgba(17, 17, 17, 0.05);
 }
 .app-side {
   background: var(--sunk);
@@ -291,15 +307,16 @@ p { margin: 0; }
   font-family: inherit;
   font-size: 13px;
   color: var(--ink);
+  transition: border-color .15s, color .15s;
 }
-.newchat:hover { border-color: var(--brand); }
+.newchat:hover { border-color: var(--brand); color: var(--brand); }
 .side-group {
   font-size: 11px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: .06em;
   margin-top: 8px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .app-side ul {
   list-style: none;
@@ -320,8 +337,9 @@ p { margin: 0; }
 .app-side li.cur {
   background: var(--surface);
   color: var(--ink);
-  font-weight: 500;
-  box-shadow: 0 1px 2px rgba(28, 48, 76, 0.06);
+  font-weight: 600;
+  border-left: 3px solid var(--brand);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.06);
 }
 .who-am-i {
   margin-top: auto;
@@ -345,7 +363,7 @@ p { margin: 0; }
   align-items: center;
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
-  background: var(--sunk);
+  background: var(--surface);
 }
 .field {
   display: grid;
@@ -357,12 +375,12 @@ p { margin: 0; }
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: .06em;
-  font-weight: 600;
+  font-weight: 700;
 }
 select {
   font: 500 13.5px var(--f-body);
   color: var(--ink);
-  background: var(--surface);
+  background: var(--sunk);
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 5px 8px;
@@ -373,9 +391,9 @@ select {
   color: var(--brand);
   background: var(--brand-soft);
   border: 1px solid var(--brand-border);
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .portal-status {
   margin-left: auto;
@@ -384,16 +402,18 @@ select {
   gap: 6px;
   font-weight: 600;
   font-size: 12.5px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
 }
 .portal-status.safe {
   background: var(--safe-soft);
   color: var(--safe);
+  border: 1px solid var(--safe-border);
 }
 .portal-status.leak {
   background: var(--real-soft);
   color: var(--real);
+  border: 1px solid var(--brand-border);
 }
 .status-dot {
   width: 7px;
@@ -428,7 +448,7 @@ select {
 .bubble.me {
   align-self: flex-end;
   background: var(--brand-tint);
-  border: 1px solid var(--brand-border);
+  border: 1px solid #FBDCDC;
   color: var(--ink-body);
 }
 .bubble.ai {
@@ -463,7 +483,7 @@ select {
 .fnote {
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px dashed var(--line);
+  border-top: 1px dashed var(--line-strong);
   font-size: 12.5px;
   color: var(--safe);
   font-weight: 500;
@@ -474,6 +494,7 @@ select {
   padding: 0;
   font: inherit;
   color: var(--brand);
+  font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
   margin-left: 6px;
@@ -509,29 +530,36 @@ textarea {
 textarea:focus { outline: 2px solid var(--brand); border-color: transparent; }
 .send {
   align-self: flex-end;
-  background: var(--brand);
+  background: var(--brand-grad);
   color: var(--brand-ink);
   border: 0;
   border-radius: 10px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   font: 600 14px var(--f-body);
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(181, 7, 12, 0.22);
 }
 .send:hover:not(:disabled) {
   background: var(--brand-hover);
 }
 body[data-mode="asis"] .send {
-  background: var(--ink);
+  background: var(--lc);
   color: var(--surface);
+  box-shadow: none;
 }
 body[data-mode="asis"] .send:hover:not(:disabled) {
-  background: var(--lc);
+  background: var(--ink);
 }
 .send:disabled { opacity: .55; cursor: default; }
 
 /* Right Panel: Inspector & Request Trace */
 .trace {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 3px 14px rgba(17, 17, 17, 0.05);
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -541,22 +569,26 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 .trace h3 {
-  font-size: 12.5px;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--muted);
+  letter-spacing: .05em;
+  color: var(--ink);
+  white-space: nowrap;
 }
 .k-badge {
   font-family: var(--f-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   background: var(--brand-soft);
   color: var(--brand);
   border: 1px solid var(--brand-border);
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .flow {
@@ -570,13 +602,13 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
   align-items: center;
   position: relative;
   border: 1.5px dashed var(--brand);
-  background: rgba(43, 93, 158, 0.05);
+  background: var(--brand-tint);
   border-radius: 12px;
-  padding: 22px 8px 8px;
+  padding: 23px 8px 8px;
 }
 .contour .cap {
   position: absolute;
-  top: 4px;
+  top: 5px;
   left: 10px;
   font-size: 10px;
   letter-spacing: .06em;
@@ -592,7 +624,7 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
   border: 1px solid var(--line);
   background: var(--surface);
   border-radius: 8px;
-  padding: 7px 4px;
+  padding: 7px 5px;
   text-align: center;
   font-size: 11px;
   line-height: 1.25;
@@ -607,19 +639,23 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
   color: var(--ink);
 }
 .node.filter {
-  background: var(--brand);
+  background: var(--brand-grad);
   border-color: var(--brand);
-  color: #D6E8FD;
+  color: #FDECEC;
+  box-shadow: 0 2px 8px rgba(181, 7, 12, 0.20);
 }
 .node.filter b { color: #FFFFFF; }
-.node.ai { flex: 0 0 96px; }
+.node.ai {
+  flex: 0 0 98px;
+  background: var(--sunk);
+}
 .node.active {
   outline-color: var(--brand);
   transform: translateY(-2px);
 }
 .arrow {
   flex: 0 0 auto;
-  width: 24px;
+  width: 22px;
   text-align: center;
   color: var(--muted);
   font-size: 14px;
@@ -631,10 +667,10 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
 }
 
 .hop {
-  background: var(--surface);
+  background: var(--sunk);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 11px 14px;
+  padding: 10px 13px;
   display: grid;
   gap: 4px;
 }
@@ -660,6 +696,7 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
 .hop .txt {
   font-size: 13.2px;
   line-height: 1.48;
+  color: var(--ink-body);
   overflow-wrap: anywhere;
 }
 .hop .txt.wait {
@@ -667,32 +704,38 @@ body[data-mode="asis"] .send:hover:not(:disabled) {
   font-style: italic;
 }
 .hop.leak {
-  border-color: rgba(176, 58, 46, 0.45);
-  background: #FDF6F5;
+  border-color: var(--brand-border);
+  background: var(--brand-tint);
 }
+.hop.leak h4 { color: var(--brand); }
 .hop.safe {
-  border-color: #8EB07B;
-  background: #F7FAF4;
+  border-color: var(--safe-border);
+  background: #F4FBF7;
 }
+.hop.safe h4 { color: var(--safe); }
 
 mark { color: inherit; }
 mark.real {
+  white-space: nowrap;
   background: var(--real-soft);
   color: var(--real);
   border-radius: 4px;
   padding: 1px 4px;
-  font-weight: 500;
+  font-weight: 600;
 }
 mark.tag {
+  white-space: nowrap;
   background: var(--safe-soft);
   color: var(--safe);
+  border: 1px solid var(--safe-border);
   border-radius: 4px;
-  padding: 1px 5px;
+  padding: 0 5px;
   font-family: var(--f-mono);
-  font-size: .9em;
+  font-size: .88em;
   font-weight: 600;
 }
 mark.back {
+  white-space: nowrap;
   background: var(--safe-soft);
   color: var(--safe);
   border-radius: 4px;
@@ -710,7 +753,7 @@ mark.back {
 }
 .verdict {
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 13.2px;
   padding: 10px 14px;
   border-radius: 10px;
   display: flex;
@@ -721,7 +764,7 @@ mark.back {
 .verdict.leak {
   background: var(--real-soft);
   color: var(--real);
-  border: 1px solid rgba(176, 58, 46, 0.28);
+  border: 1px solid var(--brand-border);
 }
 .verdict.safe {
   background: var(--safe-soft);
@@ -740,11 +783,12 @@ mark.back {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
 }
 .kpi-label {
   font-size: 12.5px;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -754,6 +798,7 @@ mark.back {
   font-size: 26px;
   font-weight: 700;
   margin-top: 6px;
+  color: var(--ink);
 }
 .kpi-sub {
   font-size: 12px;
@@ -761,8 +806,8 @@ mark.back {
   margin-top: 4px;
 }
 .law-banner {
-  background: var(--safe-soft);
-  border: 1px solid var(--safe-border);
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-border);
   color: var(--ink);
   border-radius: 12px;
   padding: 14px 18px;
@@ -772,13 +817,14 @@ mark.back {
   flex-wrap: wrap;
   gap: 12px;
 }
-.law-banner b { color: var(--safe); }
+.law-banner b { color: var(--brand); }
 
 .table-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
 }
 .table-card table {
   width: 100%;
@@ -787,13 +833,13 @@ mark.back {
 }
 .table-card th {
   text-align: left;
-  background: var(--brand-tint);
+  background: var(--sunk);
   color: var(--ink);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--line);
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: .05em;
-  padding: 10px 14px;
+  padding: 11px 14px;
 }
 .table-card td {
   padding: 11px 14px;
@@ -801,7 +847,7 @@ mark.back {
   vertical-align: top;
 }
 .table-card tbody tr:nth-child(even) {
-  background: rgba(243, 244, 238, 0.55);
+  background: rgba(242, 242, 244, 0.55);
 }
 .mono-cell {
   font-family: var(--f-mono);
@@ -835,6 +881,13 @@ mark.back {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="logo-wrap">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <circle cx="20" cy="20" r="16.5" stroke="#B5070C" stroke-width="3.2" stroke-dasharray="84 20" stroke-linecap="round" transform="rotate(35 20 20)"/>
+          <polygon points="20,9 29.5,14.5 29.5,25.5 20,31 10.5,25.5 10.5,14.5" stroke="#2D323C" stroke-width="1.6" fill="#FEF5F5"/>
+          <path d="M20 12.5L25.5 16v4.8c0 3.6-2.3 6.5-5.5 7.7-3.2-1.2-5.5-4.1-5.5-7.7V16L20 12.5z" fill="#B5070C"/>
+        </svg>
+      </div>
       <div>
         <div class="logo-title">Инфогрань</div>
         <div class="logo-sub">Коробочный ИИ-портал и шлюз-фильтр в контуре компании</div>
@@ -899,7 +952,7 @@ mark.back {
               <label for="model">Нейросеть</label>
               <select id="model"></select>
             </div>
-            <span class="rule-pill" id="rule">Правило: маскирование ПДн + масштаб сумм ×k</span>
+            <span class="rule-pill" id="rule">Правило: маскирование персональных данных + масштаб сумм ×k</span>
             <span class="portal-status safe" id="portal-badge"><span class="status-dot"></span>Шлюз активен</span>
           </div>
 
@@ -1034,7 +1087,7 @@ mark.back {
             <td>GigaChat</td>
             <td>Клиент NDA, 2 суммы (×k)</td>
             <td><span class="pill-status anon">Обезличено</span></td>
-            <td class="mono-cell">Выручка за квартал — 1*** ₽, из них Б*** С*** — 3*** ₽. Какая доля у клиента…</td>
+            <td class="mono-cell">Выручка за квартал - 1*** ₽, из них Б*** С*** - 3*** ₽. Какая доля у клиента…</td>
           </tr>
           <tr>
             <td>11:54:12</td>
@@ -1059,7 +1112,7 @@ mark.back {
             <td><b>Смирнова А.</b><br><span style="color:var(--muted);font-size:12px;">Фин. отдел</span></td>
             <td>Северный ветер</td>
             <td>GigaChat</td>
-            <td>Без ПДн и сумм</td>
+            <td>Без персональных данных и сумм</td>
             <td><span class="pill-status allow">Разрешено</span></td>
             <td class="mono-cell">Чем УСН «доходы» отличается от «доходы минус расходы» при работе с НДС?</td>
           </tr>
@@ -1083,9 +1136,9 @@ mark.back {
       title: 'Письмо клиенту · рост выручки',
       proj: 'nw',
       k: '0,37',
-      prompt: 'Напиши письмо директору ООО «Северный ветер» Иванову Петру Сергеевичу (ИНН 5406123450). Выручка за 2025 год — 12 400 000 ₽, за 2026 год — 14 260 000 ₽. Посчитай рост в процентах и в рублях.',
-      outAsis: `Напиши письмо директору ${real('ООО «Северный ветер»')} ${real('Иванову Петру Сергеевичу')} (ИНН ${real('5406123450')}). Выручка за 2025 год — ${real('12 400 000 ₽')}, за 2026 год — ${real('14 260 000 ₽')}. Посчитай рост в процентах и в рублях.`,
-      outIg: `<span class="pre">[Инструкция шлюза: метки вида [ORG_1] не изменять, расчёт вести в у.е.]</span>Напиши письмо директору ${tag('[ORG_1]')} ${tag('[PERSON_1]')} (ИНН ${tag('[INN_1]')}). Выручка за 2025 год — ${tag('4 588 000 у.е.')}, за 2026 год — ${tag('5 276 200 у.е.')}. Посчитай рост в процентах и в у.е.`,
+      prompt: 'Напиши письмо директору ООО «Северный ветер» Иванову Петру Сергеевичу (ИНН 5406123450). Выручка за 2025 год - 12 400 000 ₽, за 2026 год - 14 260 000 ₽. Посчитай рост в процентах и в рублях.',
+      outAsis: `Напиши письмо директору ${real('ООО «Северный ветер»')} ${real('Иванову Петру Сергеевичу')} (ИНН ${real('5406123450')}). Выручка за 2025 год - ${real('12 400 000 ₽')}, за 2026 год - ${real('14 260 000 ₽')}. Посчитай рост в процентах и в рублях.`,
+      outIg: `<span class="pre">[Инструкция шлюза: метки вида [ORG_1] не изменять, расчёт вести в у.е.]</span>Напиши письмо директору ${tag('[ORG_1]')} ${tag('[PERSON_1]')} (ИНН ${tag('[INN_1]')}). Выручка за 2025 год - ${tag('4 588 000 у.е.')}, за 2026 год - ${tag('5 276 200 у.е.')}. Посчитай рост в процентах и в у.е.`,
       aiAsis: `Директору ${real('ООО «Северный ветер»')}<br>${real('Иванову Петру Сергеевичу')} (ИНН ${real('5406123450')})<br><br>Уважаемый ${real('Пётр Сергеевич')}!<br>Выручка вашей компании выросла с ${real('12 400 000 ₽')} в 2025 году до ${real('14 260 000 ₽')} в 2026 году. Рост составил <b>15%</b>, или ${real('1 860 000 ₽')}.`,
       aiIg: `Директору ${tag('[ORG_1]')}<br>${tag('[PERSON_1]')} (ИНН ${tag('[INN_1]')})<br><br>Уважаемый ${tag('[PERSON_1]')}!<br>Выручка вашей компании выросла с ${tag('4 588 000 у.е.')} в 2025 году до ${tag('5 276 200 у.е.')} в 2026 году. Рост составил <b>15%</b>, или ${tag('688 200 у.е.')}.`,
       seenAsis: `Директору ООО «Северный ветер»<br>Иванову Петру Сергеевичу (ИНН 5406123450)<br><br>Уважаемый Пётр Сергеевич!<br>Выручка вашей компании выросла с 12 400 000 ₽ в 2025 году до 14 260 000 ₽ в 2026 году. Рост составил <b>15%</b>, или 1 860 000 ₽.`,
@@ -1098,9 +1151,9 @@ mark.back {
       title: 'Доля Банка Север в выручке',
       proj: 'bs',
       k: '0,65',
-      prompt: 'Выручка за квартал — 12 400 000 ₽, из них ПАО «Банк Север» по договору № 12/2026 принесло 3 100 000 ₽. Какая доля у клиента и сколько приходится на остальных?',
-      outAsis: `Выручка за квартал — ${real('12 400 000 ₽')}, из них ${real('ПАО «Банк Север»')} по договору № ${real('12/2026')} принесло ${real('3 100 000 ₽')}. Какая доля у клиента и сколько приходится на остальных?`,
-      outIg: `<span class="pre">[Инструкция шлюза: метки вида [CLIENT_1] не изменять, расчёт вести в у.е.]</span>Выручка за квартал — ${tag('8 060 000 у.е.')}, из них ${tag('[CLIENT_1]')} по договору № ${tag('[CONTRACT_1]')} принесло ${tag('2 015 000 у.е.')}. Какая доля у клиента и сколько приходится на остальных?`,
+      prompt: 'Выручка за квартал - 12 400 000 ₽, из них ПАО «Банк Север» по договору № 12/2026 принесло 3 100 000 ₽. Какая доля у клиента и сколько приходится на остальных?',
+      outAsis: `Выручка за квартал - ${real('12 400 000 ₽')}, из них ${real('ПАО «Банк Север»')} по договору № ${real('12/2026')} принесло ${real('3 100 000 ₽')}. Какая доля у клиента и сколько приходится на остальных?`,
+      outIg: `<span class="pre">[Инструкция шлюза: метки вида [CLIENT_1] не изменять, расчёт вести в у.е.]</span>Выручка за квартал - ${tag('8 060 000 у.е.')}, из них ${tag('[CLIENT_1]')} по договору № ${tag('[CONTRACT_1]')} принесло ${tag('2 015 000 у.е.')}. Какая доля у клиента и сколько приходится на остальных?`,
       aiAsis: `Доля клиента ${real('ПАО «Банк Север»')} (договор № ${real('12/2026')}) в квартальной выручке составляет <b>25%</b> (${real('3 100 000 ₽')} из ${real('12 400 000 ₽')}).<br>На остальных заказчиков приходится <b>75%</b>, или ${real('9 300 000 ₽')}.`,
       aiIg: `Доля клиента ${tag('[CLIENT_1]')} (договор № ${tag('[CONTRACT_1]')}) в квартальной выручке составляет <b>25%</b> (${tag('2 015 000 у.е.')} из ${tag('8 060 000 у.е.')}).<br>На остальных заказчиков приходится <b>75%</b>, или ${tag('6 045 000 у.е.')}.`,
       seenAsis: `Доля клиента ПАО «Банк Север» (договор № 12/2026) в квартальной выручке составляет <b>25%</b> (3 100 000 ₽ из 12 400 000 ₽).<br>На остальных заказчиков приходится <b>75%</b>, или 9 300 000 ₽.`,
@@ -1113,15 +1166,15 @@ mark.back {
       title: 'Претензия по договору № 45/26',
       proj: 'st',
       k: '0,48',
-      prompt: 'Подготовь ответ на претензию ООО «СтройРегион» по договору № 45/2026: просрочка оплаты 1 250 000 ₽. Контактное лицо — Кузнецова Ольга Павловна, тел. +7 913 123-45-67.',
-      outAsis: `Подготовь ответ на претензию ${real('ООО «СтройРегион»')} по договору № ${real('45/2026')}: просрочка оплаты ${real('1 250 000 ₽')}. Контактное лицо — ${real('Кузнецова Ольга Павловна')}, тел. ${real('+7 913 123-45-67')}.`,
-      outIg: `<span class="pre">[Инструкция шлюза: метки вида [ORG_1] не изменять]</span>Подготовь ответ на претензию ${tag('[ORG_1]')} по договору № ${tag('[CONTRACT_1]')}: просрочка оплаты ${tag('600 000 у.е.')}. Контактное лицо — ${tag('[PERSON_1]')}, тел. ${tag('[PHONE_1]')}.`,
+      prompt: 'Подготовь ответ на претензию ООО «СтройРегион» по договору № 45/2026: просрочка оплаты 1 250 000 ₽. Контактное лицо - Кузнецова Ольга Павловна, тел. +7 913 123-45-67.',
+      outAsis: `Подготовь ответ на претензию ${real('ООО «СтройРегион»')} по договору № ${real('45/2026')}: просрочка оплаты ${real('1 250 000 ₽')}. Контактное лицо - ${real('Кузнецова Ольга Павловна')}, тел. ${real('+7 913 123-45-67')}.`,
+      outIg: `<span class="pre">[Инструкция шлюза: метки вида [ORG_1] не изменять]</span>Подготовь ответ на претензию ${tag('[ORG_1]')} по договору № ${tag('[CONTRACT_1]')}: просрочка оплаты ${tag('600 000 у.е.')}. Контактное лицо - ${tag('[PERSON_1]')}, тел. ${tag('[PHONE_1]')}.`,
       aiAsis: `Кому: ${real('ООО «СтройРегион»')}<br>По договору № ${real('45/2026')}<br><br>Претензию рассмотрели. Задолженность в размере ${real('1 250 000 ₽')} признаём и обязуемся погасить в течение 10 рабочих дней. Просим не начислять неустойку.<br>Контакт для связи: ${real('Кузнецова Ольга Павловна')}, тел. ${real('+7 913 123-45-67')}.`,
       aiIg: `Кому: ${tag('[ORG_1]')}<br>По договору № ${tag('[CONTRACT_1]')}<br><br>Претензию рассмотрели. Задолженность в размере ${tag('600 000 у.е.')} признаём и обязуемся погасить в течение 10 рабочих дней. Просим не начислять неустойку.<br>Контакт для связи: ${tag('[PERSON_1]')}, тел. ${tag('[PHONE_1]')}.`,
       seenAsis: `Кому: ООО «СтройРегион»<br>По договору № 45/2026<br><br>Претензию рассмотрели. Задолженность в размере 1 250 000 ₽ признаём и обязуемся погасить в течение 10 рабочих дней. Просим не начислять неустойку.<br>Контакт для связи: Кузнецова Ольга Павловна, тел. +7 913 123-45-67.`,
       seenIg: `Кому: ${back('ООО «СтройРегион»', 'восстановлено из [ORG_1]')}<br>По договору № ${back('45/2026', 'восстановлено из [CONTRACT_1]')}<br><br>Претензию рассмотрели. Задолженность в размере ${back('1 250 000 ₽', '600 000 у.е. ÷ 0,48')} признаём и обязуемся погасить в течение 10 рабочих дней. Просим не начислять неустойку.<br>Контакт для связи: ${back('Кузнецова Ольга Павловна', 'восстановлено из [PERSON_1]')}, тел. ${back('+7 913 123-45-67', 'восстановлено из [PHONE_1]')}.`,
       noteIg: '«Инфогрань» скрыла 5 сущностей (контрагента, номер договора, сумму долга, ФИО и телефон). Юрист получил готовый документ.',
-      verdictAsis: 'Утечка ПДн (ст. 13.11 КоАП): ФИО и личный телефон сотрудника вместе с суммой долга ушли внешнему провайдеру ИИ.',
+      verdictAsis: 'Утечка персональных данных (ст. 13.11 КоАП): ФИО и личный телефон сотрудника вместе с суммой долга ушли внешнему провайдеру ИИ.',
       verdictIg: 'Защита 100%: персональные данные и реквизиты договора остались внутри контура компании.'
     }
   };
@@ -1142,9 +1195,9 @@ mark.back {
   };
 
   const PROJECTS = {
-    nw: { models: ['giga', 'yandex', 'deepseek', 'qwen'], rule: 'Правило: маскирование ПДн + масштаб сумм ×k' },
+    nw: { models: ['giga', 'yandex', 'deepseek', 'qwen'], rule: 'Правило: маскирование персональных данных + масштаб сумм ×k' },
     bs: { models: ['giga', 'yandex'], rule: 'Правило NDA: только РФ нейросети + масштаб сумм ×k' },
-    st: { models: ['giga', 'yandex', 'deepseek'], rule: 'Правило 152-ФЗ: маскирование ПДн, телефонов и договоров' }
+    st: { models: ['giga', 'yandex', 'deepseek'], rule: 'Правило 152-ФЗ: маскирование персональных данных, телефонов и договоров' }
   };
 
   let mode = 'ig';
@@ -1178,7 +1231,7 @@ mark.back {
     const mdl = currentModel();
     $('prompt').value = sc.prompt;
     $('k-indicator').textContent = m === 'ig'
-      ? `Метод РКН № 140 · коэффициент k = ${sc.k}`
+      ? `Приказ РКН № 140 · коэф. k = ${sc.k}`
       : 'Шлюз-фильтр отключён';
 
     const note = m === 'ig'
@@ -1330,6 +1383,9 @@ mark.back {
     $('view-dash').style.display = 'grid';
   });
 
+  if (location.hash === '#dash' || new URLSearchParams(location.search).get('tab') === 'dash') {
+    $('tab-dash').click();
+  }
   // Init immediately in ready state so screenshots & reviewers see full working UI right away
   fillModels();
   renderFinishedState();
